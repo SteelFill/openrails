@@ -839,7 +839,7 @@ namespace Orts.Viewer3D.Popups
             // Sander
             if (locomotive.GetSanderOn())
             {
-                bool sanderBlocked = locomotive.AbsSpeedMpS > locomotive.SanderSpeedOfMpS;
+                bool sanderBlocked = !locomotive.GetSandingOn();
                 string sanderKey = Symbols.ArrowToRight + ColorCode[Color.Yellow];
                 AddLabel(new ListLabel
                 {
@@ -1389,7 +1389,7 @@ namespace Orts.Viewer3D.Popups
                     AddLabel(new ListLabel
                     {
                         FirstCol = Viewer.Catalog.GetString("Target"),
-                        LastCol = $"{FormatStrings.FormatSpeedDisplay(cc.SelectedSpeedMpS, Owner.Viewer.PlayerLocomotive.IsMetric) + ColorCode[Color.Cyan]}"//"%%%"
+                        LastCol = $"{FormatStrings.FormatSpeedDisplay(cc.SetSpeedMpS, Owner.Viewer.PlayerLocomotive.IsMetric) + ColorCode[Color.Cyan]}"//"%%%"
                     });
 
                     var maxAcceleration = Math.Round(cc.SelectedMaxAccelerationPercent).ToString("0") + "% ";//, "", false, keyPressed);
@@ -1515,7 +1515,7 @@ namespace Orts.Viewer3D.Popups
             }
 
             // Wheel
-            if (train.HuDIsWheelSlip || train.HuDIsWheelSlipWarninq || train.IsBrakeSkid)
+            if (train.HuDIsWheelSlip || train.HuDIsWheelSlipWarning || train.IsBrakeSkid)
             {
                 wheelLabelVisible = true;
                 clockWheelTime = Owner.Viewer.Simulator.ClockTime;
@@ -1529,7 +1529,7 @@ namespace Orts.Viewer3D.Popups
                     LastCol = Viewer.Catalog.GetString("slip") + ColorCode[Color.OrangeRed],
                 });
             }
-            else if (train.HuDIsWheelSlipWarninq)
+            else if (train.HuDIsWheelSlipWarning)
             {
                 AddLabel(new ListLabel
                 {
